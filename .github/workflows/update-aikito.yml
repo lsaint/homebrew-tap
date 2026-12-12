@@ -44,12 +44,8 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Syntax and style check
-        run: |
-          ruby -c Formula/aikito.rb
-          brew tap lsaint/tap "$GITHUB_WORKSPACE"
-          brew trust lsaint/tap
-          brew style lsaint/tap/aikito
+      - name: Syntax check
+        run: ruby -c Formula/aikito.rb
 
       - name: Commit Formula changes locally
         if: steps.diff.outputs.changed == 'true'
@@ -59,17 +55,20 @@ jobs:
           git add Formula/aikito.rb
           git commit -m "aikito ${{ inputs.version }}"
 
-      - name: Tap local repository and audit Formula
+      - name: Tap local repository, style, and audit Formula
         run: |
           brew tap lsaint/tap "$GITHUB_WORKSPACE"
           brew trust lsaint/tap
+          brew style lsaint/tap/aikito
           brew audit --strict --formula lsaint/tap/aikito
 
       - name: Build and test Formula
         run: |
           brew install --build-from-source lsaint/tap/aikito
           brew test lsaint/tap/aikito
-          aikito --version
+          VERSION_OUT="$(aikito --version)"
+          echo "$VERSION_OUT"
+          echo "$VERSION_OUT" | grep -Fx "aikito ${{ inputs.version }}"
 
       - name: Push to main
         if: steps.diff.outputs.changed == 'true'
