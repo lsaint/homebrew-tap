@@ -45,7 +45,8 @@ class Aikito < Formula
     skills_toml = (testpath/"workspace/skills.toml").read
     assert_match '"aikito"', skills_toml
     assert_match '"durable-memory"', skills_toml
-    assert_match "All tasks must follow the `@skills/durable-memory` skill", (testpath/"workspace/global/AGENTS.md").read
+    agents_md = (testpath/"workspace/global/AGENTS.md").read
+    assert_match "All tasks must follow the `@skills/durable-memory` skill", agents_md
 
     pkg = Pathname.glob(libexec/"lib/python*/site-packages/aikito").first
     assert_path_exists pkg/"bundled_skills.py"
