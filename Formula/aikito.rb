@@ -3,8 +3,8 @@ class Aikito < Formula
 
   desc "Durable workspace for governing context across AI agents"
   homepage "https://github.com/lsaint/aikito"
-  url "https://files.pythonhosted.org/packages/3c/2d/7a0bdce4f03eb3ce9d620086084a1e8827ef8e5e7ba168399f73b3a8e0ec/aikito-1.68.1.tar.gz"
-  sha256 "ed1f25971b10aca5f3cbc1a9755fe490c00cc501d85e4ba1bc7423fef8e26e21"
+  url "https://files.pythonhosted.org/packages/7b/bd/4d9181daa4568eabfb0813f733da0b405661bea506430602b04cd8c78630/aikito-1.68.3.tar.gz"
+  sha256 "f6109df49d959d392b1ec9051d443601d6d90a4270971a7cd8cc16e7f2cc5411"
   license "MIT"
 
   depends_on "cryptography"
